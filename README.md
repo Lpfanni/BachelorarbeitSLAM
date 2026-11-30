@@ -107,9 +107,7 @@ ros2 launch graph_slam realdata.launch.py \
 Der Real-Launch liest die Detektions-CSV direkt ein. Er benötigt
 `frame_index`, `timestamp_sec`, `class_name`, `confidence`, `cx` und `cy`;
 Tiefe (`depth_roi_median_m` oder `depth_center_m`), `speed_mps` sowie
-`yaw_rate_rad_s` bzw. `gyro_rate_z` werden verwendet, wenn vorhanden. Eine
-Gyro-Spalte kann mit `tools/merge_gyro_into_detections.py` aus CAN-Daten
-hinzugefügt werden. Sensorwerte müssen aus derselben Aufnahme stammen.
+`yaw_rate_rad_s` bzw. `gyro_rate_z` werden verwendet, wenn vorhanden.
 
 Der C++-Adapter führt beim Laden der Aufnahme aus:
 
