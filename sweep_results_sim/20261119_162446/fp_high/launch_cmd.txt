@@ -1,0 +1,1 @@
+source /opt/ros/humble/setup.bash && source /workspace/install/setup.bash && exec ros2 launch graph_slam testdata.launch.py data_dir:=/workspace/sweep_results_sim/20261119_162446/fp_high/data playback_rate:=30.0 graph_slam_params:=/workspace/sweep_results_sim/20261119_162446/fp_high/params_slam.yaml rviz:=false

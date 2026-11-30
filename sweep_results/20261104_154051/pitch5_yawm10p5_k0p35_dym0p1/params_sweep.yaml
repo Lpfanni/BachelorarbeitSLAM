@@ -1,0 +1,117 @@
+# Graph SLAM Node Parameters
+graph_slam:
+  ros__parameters:
+    # Frame configuration
+    base_frame: "base_link"
+    map_frame: "map"
+    odom_frame: "odom"
+
+    # Topics
+    # Cone observations (MarkerArray, positions in the robot frame)
+    cone_topic: "/slam/input/cones"
+
+    # Publishing
+    publish_rate: 30  # Hz
+
+    # No new pending landmark within this radius of an existing landmark
+    # (class-agnostic duplicate guard, reference: cone_tracking)
+    duplicate_suppression_m: 0.4
+
+    # --- Pose-graph optimization (g2o, SE2 + XY landmarks) ---
+    # Run optimization after this many new pose vertices
+    optimize_every_n: 10
+    # Levenberg-Marquardt iterations per optimization pass
+    optimization_iterations: 20
+    # Information matrix weights (higher = more trust in the measurement)
+    odom_info_pos: 500.0    # odometry translation x/y
+    odom_info_yaw: 500.0    # odometry rotation
+    # Integrated yaw rate (twist.angular.z) fused into the odom rotation
+    yaw_rate_info: 100.0
+
+    # Distance-dependent cone measurement noise (robot frame, sigma = base +
+    # per_m * range). Calibrated from the measured real-data scatter of
+    # static cones (frame-to-frame ~0.22-0.41 m) plus a moderate term
+    # absorbing the systematic stereo-depth bias (measured approach walk
+    # ~0.5 m). Longitudinal (depth) carries the bias, hence the larger base.
+    meas_sigma_longitudinal_base_m: 0.03675
+    meas_sigma_longitudinal_per_m: 0.003675
+    meas_sigma_lateral_base_m: 0.018375
+    meas_sigma_lateral_per_m: 0.00245
+
+    # Robust kernel on landmark edges: none | huber | dcs
+    # (dcs is broken in the used g2o version: negative weights make the
+    # Hessian indefinite)
+    robust_kernel: "huber"
+    robust_delta: 3.0       # Huber threshold in sqrt(chi2), 3.0 ~ 3 sigma
+
+    # Observation acceptance filter (robot frame, camera FOV/range)
+    filter_forward_min_m: 0.5
+    filter_forward_max_m: 18.0
+    filter_lateral_max_abs_m: 8.0
+
+    # Tracking stage (robot frame, before association; reference:
+    # cone_tracking). Raw detections scatter 0.2-0.4 m per frame; only
+    # confirmed, smoothed tracks enter the graph.
+    tracker_process_noise: 0.1       # position variance rate [m^2/s]
+    tracker_measurement_noise: 0.2   # detection stddev [m]
+    tracker_association_gate_m: 1.2  # track<->detection gate
+    tracker_merge_distance_m: 0.4    # merge duplicate tracks closer than this
+    tracker_max_missed: 10           # drop track after N unobserved frames
+    tracker_min_seen: 3              # frames before a track enters the graph
+
+    # Data association
+    # Robot-frame association gate [m]: |landmark_relative - measurement|.
+    # Drift-independent because both sides are transformed with the same
+    # pose. Must cover the stereo measurement error (~0.3-0.7 m) but stay
+    # below half the cone spacing.
+    association_gate_m: 1.0
+    # Mahalanobis gate (chi2 quantile, 2 DoF): 5.99 = 95 %. Used once
+    # marginal covariances exist; accounts for anisotropic measurement noise
+    # (depth vs lateral), landmark covariance and current-pose covariance
+    # including the yaw lever. Falls back to association_gate_m otherwise.
+    mahalanobis_gate: 5.99
+
+    # Tentative landmarks: observations collect as a pending candidate; only
+    # after this many consistent observations a graph vertex is created
+    min_observations_to_confirm: 3
+    # Association radius [m] and max age [s] for pending candidates
+    pending_confirm_radius_m: 0.75
+    pending_max_age_s: 0.6
+    # Edges are only added within this range; beyond it association/tracking
+    # continues (loop detection) but no edge is inserted, because far stereo
+    # depth is systematically biased.
+    far_range_m: 14.0
+    # Stabilization: fresh landmarks get scaled-down edge information until
+    # they have this many observations, so they cannot bend the trajectory
+    # before their position has settled
+    stabilization_updates: 5
+    stabilization_info_scale: 0.3
+    # Odometry anchor:
+    # position. Between loop closures the true drift grows large, far
+    # beyond the sight range, so landmarks stop being associable; the
+    # graph then deforms the trajectory between closures. The prior (weak:
+    # sigma ~ 1 m) suppresses that deformation while letting a real loop
+    # closure still correct the pose. 0 disables it. Reference architecture:
+    # recorded_actuals_pose_integrator anchors mapping to the gyro odometry.
+    odom_prior_info: 0.0
+
+    # Loop closure: re-observing a well-known landmark after at least this
+    # gap [s] of not seeing it triggers an immediate optimization
+    loop_min_gap_s: 2.0
+    # Minimum observation count before a landmark can trigger a loop closure
+    min_observations_for_loop: 5
+
+    # Edge throttling (dead zone): a landmark only gets a new edge when the
+    # pose has moved at least edge_min_translation_m or rotated
+    # edge_min_rotation_rad since its last edge. Without this, a cone seen
+    # while the vehicle is nearly stationary accumulates hundreds of nearly
+    # identical edges and becomes a super-node dominating the optimization.
+    edge_min_translation_m: 0.3
+    edge_min_rotation_rad: 0.087
+
+    # Debug: log stamp-dt and both yaw sources for the first N poses (0=off)
+    debug_timing_first_n: 5
+    # Periodic dump of the optimized graph for offline analysis
+    # (0 = off; writes <path>.g2o + <path>_landmarks.csv)
+    dump_graph_interval_s: 2.0
+    dump_graph_path: "/workspace/sweep_results/20261104_154051/pitch5_yawm10p5_k0p35_dym0p1/graph_dump"

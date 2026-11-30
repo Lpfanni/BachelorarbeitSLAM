@@ -1,0 +1,13 @@
+name,noise_overrides,n_poses,n_gt_poses,poses_dropped,poses_unmatched,ate_mean_m,ate_std_m,ate_max_m,ate_final_m,ate_rmse_m,ate_rmse_se2_m,yaw_err_mean_abs_deg,yaw_err_std_deg,yaw_err_max_abs_deg,n_landmarks,lm_established,gt_cones,lm_matched,lm_unmatched,lm_duplicates,gt_missed,lm_err_mean_m,lm_err_med_m,lm_err_std_m,lm_err_p95_m,lm_err_max_m,chi2_odom_med,chi2_lm_med,ghost_pairs,log_chi2,log_lm_res_med_m,log_lm_res_p95_m,run_ok,notes
+baseline,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+baseline_s43,seed=43,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+odom_only,cones.bearing_sigma_rad=0.002; cones.distance_sigma_m=0.01; cones.dropout_probability=0.001; cones.false_positive_rate=0.001; cones.pixel_sigma_px=0.5,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+cones_only,odom.drift_yaw_rate_rad_s=0.0002; odom.position_sigma_m=0.005; odom.scale_error=0.002; odom.yaw_sigma_rad=0.0005,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+drift_2x,odom.drift_yaw_rate_rad_s=0.002,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+drift_4x,odom.drift_yaw_rate_rad_s=0.004,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+scale_2x,odom.scale_error=0.02,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+scale_4x,odom.scale_error=0.04,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+cone_noise_2x,cones.bearing_sigma_rad=0.02; cones.distance_sigma_m=0.1,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+cone_noise_4x,cones.bearing_sigma_rad=0.04; cones.distance_sigma_m=0.2,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+dropout_fp_high,cones.dropout_probability=0.1; cones.false_positive_rate=0.02,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben
+combined_2x,cones.bearing_sigma_rad=0.02; cones.distance_sigma_m=0.1; cones.dropout_probability=0.05; cones.false_positive_rate=0.01; odom.drift_yaw_rate_rad_s=0.002; odom.scale_error=0.02,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,0,kein Dump; ein Node-Prozess ist gestorben

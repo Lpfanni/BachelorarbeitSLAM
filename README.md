@@ -12,7 +12,7 @@ Dieses Repository enthält ein planar arbeitendes, kegelbasiertes Graph-SLAM-Sys
 - `sweep_results/` und `sweep_results_sim/`: Ergebnisverzeichnisse der Sweeps.
 - `build/`, `install/`, `log/`: von colcon erzeugte Verzeichnisse.
 
-Die SLAM- und Replay-Nodes, ihre ROS-Schnittstellen und der Datenfluss sind in [ARCHITEKTUR.md](ARCHITEKTUR.md) beschrieben. Anleitungen für die Sweep-Werkzeuge stehen in [tools/sweep/README.md](tools/sweep/README.md), für die synthetischen Daten in [tools/testdata_generator/README.md](tools/testdata_generator/README.md).
+Anleitungen für die Sweep-Werkzeuge stehen in [tools/sweep/README.md](tools/sweep/README.md), für die synthetischen Daten in [tools/testdata_generator/README.md](tools/testdata_generator/README.md).
 
 ## Setup mit Docker
 
@@ -164,6 +164,5 @@ beschrieben.
 
 ## Weiterführende Dokumentation
 
-- [Architektur und Datenfluss](ARCHITEKTUR.md)
 - [Realdaten-Sweep, Simulations-Sweep und Graph-Dump-Analyse](tools/sweep/README.md)
 - [Erzeugung und Format synthetischer Testdaten](tools/testdata_generator/README.md)

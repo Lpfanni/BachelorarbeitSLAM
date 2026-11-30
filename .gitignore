@@ -1,0 +1,43 @@
+# Build and generated output
+/build/
+/out/
+/cmake-build-*/
+/Debug/
+/Release/
+/RelWithDebInfo/
+/MinSizeRel/
+
+# Visual Studio / CMake / vcpkg
+.vs/
+.vscode/
+*.user
+*.suo
+*.vcxproj.user
+*.VC.db
+*.VC.VC.opendb
+*.ilk
+*.pdb
+*.obj
+*.exe
+*.dll
+*.lib
+*.exp
+*.tlog
+*.log
+*.cache
+CMakeUserPresets.json
+CMakeSettings.json
+
+# Local environment
+.env
+*.local
+
+# ROS 2 / colcon build output
+/install/
+/log/
+# falls du sichergehen willst, dass auch Unterordner mit diesen Namen ignoriert werden:
+install/
+log/
+build/
+
+data/rgb_1280/rgb_1280_annotated.mp4

@@ -1,0 +1,29 @@
+# Noise configuration for apply_noise.py
+# Set enabled: false to produce byte-identical copies of the ground truth
+# (useful for verifying the replay pipeline end-to-end without noise).
+
+enabled: true
+seed: 42
+
+# --- Odometry noise ---
+odom:
+  # Additive white Gaussian noise per sample
+  position_sigma_m: 0.02      # std dev on x/y [m]
+  yaw_sigma_rad: 0.002        # std dev on heading [rad]
+
+  # Systematic effects (accumulate over time, realistic SLAM test case)
+  # These MUST be non-zero so the graph optimization has an accumulated
+  # drift error to correct; with both 0 the setup only adds white noise.
+  drift_yaw_rate_rad_s: 0.008 # constant yaw-rate bias [rad/s]
+  scale_error: 0.04           # multiplicative distance error (1% = 0.01)
+
+# --- Cone observation noise ---
+cones:
+  distance_sigma_m: 0.6     # std dev on measured distance [m]
+  bearing_sigma_rad: 0.045     # std dev on measured bearing [rad]
+  pixel_sigma_px: 2.0         # std dev on pixel coordinates [px]
+
+  # Data-association stressors
+  dropout_probability: 0.6   # probability that a visible cone is not seen
+  false_positive_rate: 0.05  # phantom cones per frame (Poisson mean)
+  false_positive_max_dist_m: 12.0  # phantom cones appear within this range

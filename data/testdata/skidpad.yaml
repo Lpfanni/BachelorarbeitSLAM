@@ -1,0 +1,193 @@
+track:
+  version: 1.0
+  lanesFirstWithLastConnected: false
+
+  start:
+    position: [0.0, 0.0, 0.0]
+    orientation: [0.0, 0.0, 0.0]
+
+  earthToTrack:
+    position: [0.0, 0.0, 0.0]
+    orientation: [0.0, 0.0, 0.0]
+
+  left:
+    # start / stop lane left side
+    - position: [-1.65, -1.32, 0.0]
+      class: orange
+    - position: [-1.65, 3.68, 0.0]
+      class: orange
+    - position: [-1.65, 7.43, 0.0]
+      class: orange
+    - position: [-1.65, 29.68, 0.0]
+      class: orange
+    - position: [-1.65, 34.68, 0.0]
+      class: orange
+    - position: [-1.65, 39.68, 0.0]
+      class: orange
+
+    # left outer circle (yellow)
+    - position: [-1.65, 10.9195232105237, 0.0]
+      class: yellow
+    - position: [-5.001586016266157, 8.72519803719088, 0.0]
+      class: yellow
+    - position: [-9.125, 7.905, 0.0]
+      class: yellow
+    - position: [-13.248413983733842, 8.72519803719088, 0.0]
+      class: yellow
+    - position: [-16.744075567285048, 11.060924432715, 0.0]
+      class: yellow
+    - position: [-19.079801962809114, 14.5565860162662, 0.0]
+      class: yellow
+    - position: [-19.9, 18.68, 0.0]
+      class: yellow
+    - position: [-19.079801962809114, 22.8034139837338, 0.0]
+      class: yellow
+    - position: [-16.74407556728505, 26.2990755672851, 0.0]
+      class: yellow
+    - position: [-13.248413983733847, 28.6348019628091, 0.0]
+      class: yellow
+    - position: [-9.125000000000002, 29.455, 0.0]
+      class: yellow
+    - position: [-5.001586016266155, 28.6348019628091, 0.0]
+      class: yellow
+    - position: [-1.65, 26.4404767894763, 0.0]
+      class: yellow
+
+    # inner no-exit / crossover blue side
+    - position: [-1.6500000000000004, 18.68, 0.0]
+      class: blue
+    - position: [-2.2190004944781316, 15.819441343071, 0.0]
+      class: blue
+    - position: [-3.839376810630557, 13.3943768106306, 0.0]
+      class: blue
+    - position: [-6.264441343070954, 11.7740004944781, 0.0]
+      class: blue
+    - position: [-9.125, 11.205, 0.0]
+      class: blue
+    - position: [-11.985558656929046, 11.7740004944781, 0.0]
+      class: blue
+    - position: [-14.410623189369442, 13.3943768106306, 0.0]
+      class: blue
+    - position: [-16.03099950552187, 15.819441343071, 0.0]
+      class: blue
+    - position: [-16.6, 18.68, 0.0]
+      class: blue
+    - position: [-16.03099950552187, 21.540558656929, 0.0]
+      class: blue
+    - position: [-14.410623189369444, 23.9656231893694, 0.0]
+      class: blue
+    - position: [-11.98555865692905, 25.5859995055219, 0.0]
+      class: blue
+    - position: [-9.125000000000002, 26.155, 0.0]
+      class: blue
+    - position: [-6.264441343070953, 25.5859995055219, 0.0]
+      class: blue
+    - position: [-3.839376810630559, 23.9656231893694, 0.0]
+      class: blue
+    - position: [-2.2190004944781334, 21.5405586569291, 0.0]
+      class: blue
+
+    # center big orange cones, left side
+    - position: [-2.0, 17.38, 0.0]
+      class: orange
+    - position: [-2.0, 19.98, 0.0]
+      class: orange
+
+    # optional / helper invisible markers if needed
+    - position: [-3.0, 28.88, 0.0]
+      class: invisible
+
+  right:
+    # start / stop lane right side
+    - position: [1.65, -1.32, 0.0]
+      class: orange
+    - position: [1.65, 3.68, 0.0]
+      class: orange
+    - position: [1.65, 7.43, 0.0]
+      class: orange
+    - position: [1.65, 29.68, 0.0]
+      class: orange
+    - position: [1.65, 34.68, 0.0]
+      class: orange
+    - position: [1.65, 39.68, 0.0]
+      class: orange
+
+    # right outer circle (blue)
+    - position: [1.65, 10.9195232105237, 0.0]
+      class: blue
+    - position: [5.001586016266155, 8.72519803719089, 0.0]
+      class: blue
+    - position: [9.125000000000002, 7.905, 0.0]
+      class: blue
+    - position: [13.248413983733847, 8.72519803719089, 0.0]
+      class: blue
+    - position: [16.74407556728505, 11.060924432715, 0.0]
+      class: blue
+    - position: [19.079801962809114, 14.5565860162662, 0.0]
+      class: blue
+    - position: [19.9, 18.68, 0.0]
+      class: blue
+    - position: [19.079801962809114, 22.8034139837338, 0.0]
+      class: blue
+    - position: [16.744075567285048, 26.2990755672851, 0.0]
+      class: blue
+    - position: [13.248413983733842, 28.6348019628091, 0.0]
+      class: blue
+    - position: [9.125, 29.455, 0.0]
+      class: blue
+    - position: [5.001586016266157, 28.6348019628091, 0.0]
+      class: blue
+    - position: [1.65, 26.4404767894763, 0.0]
+      class: blue
+
+    # inner no-exit / crossover yellow side
+    - position: [1.6500000000000004, 18.68, 0.0]
+      class: yellow
+    - position: [2.2190004944781316, 21.540558656929, 0.0]
+      class: yellow
+    - position: [3.839376810630557, 23.9656231893694, 0.0]
+      class: yellow
+    - position: [6.264441343070954, 25.5859995055219, 0.0]
+      class: yellow
+    - position: [9.125, 26.155, 0.0]
+      class: yellow
+    - position: [11.985558656929046, 25.5859995055219, 0.0]
+      class: yellow
+    - position: [14.410623189369442, 23.9656231893694, 0.0]
+      class: yellow
+    - position: [16.03099950552187, 21.5405586569291, 0.0]
+      class: yellow
+    - position: [16.6, 18.68, 0.0]
+      class: yellow
+    - position: [16.03099950552187, 15.819441343071, 0.0]
+      class: yellow
+    - position: [14.410623189369444, 13.3943768106306, 0.0]
+      class: yellow
+    - position: [11.98555865692905, 11.7740004944781, 0.0]
+      class: yellow
+    - position: [9.125000000000002, 11.205, 0.0]
+      class: yellow
+    - position: [6.264441343070953, 11.7740004944781, 0.0]
+      class: yellow
+    - position: [3.839376810630559, 13.3943768106306, 0.0]
+      class: yellow
+    - position: [2.2190004944781334, 15.819441343071, 0.0]
+      class: yellow
+
+    # center big orange cones, right side
+    - position: [2.0, 17.38, 0.0]
+      class: orange
+    - position: [2.0, 19.98, 0.0]
+      class: orange
+
+    # optional / helper invisible markers if needed
+    - position: [3.0, 28.88, 0.0]
+      class: invisible
+
+  time_keeping:
+    - position: [-3.0, 18.68, 0.0]
+      class: timekeeping
+    - position: [3.0, 18.68, 0.0]
+      class: timekeeping
+
+  unknown: []

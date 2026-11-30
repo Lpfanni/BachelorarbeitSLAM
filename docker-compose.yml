@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  humble:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: humble-graph-slam:latest
+    container_name: graph-slam-dev
+
+    # Mount workspace
+    volumes:
+      - .:/workspace
+      # For X11 display (optional, for RViz)
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # For ROS communications
+      # - /tmp/ros_sockets:/tmp/ros_sockets
+
+    # Environment
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_LOCALHOST_ONLY=1
+      - ROS_DOMAIN_ID=0
+
+    # Network
+    network_mode: "host"
+    ipc: "host"
+
+    # Debugging: ptrace-Attach (gdb/VS) ist im Container sonst auch
+    # fuer root gesperrt (Docker-Capability-Default + Seccomp-Profil).
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+
+    # Keep running (sshd fuer VS-Remote-Debugging mitstarten)
+    command: bash -c "/usr/sbin/sshd -p 2222; exec bash"
+    stdin_open: true
+    tty: true
+
+    # Allow privileged for hardware access if needed
+    privileged: false
+
+    # Resource limits (optional)
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 4G
+        reservations:
+          cpus: '2'
+          memory: 2G
